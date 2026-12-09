@@ -4,26 +4,30 @@
 <meta name="robots" content="noindex,nofollow,noarchive,nosnippet,noimageindex,noai,noimageai">
 <meta name="googlebot" content="noindex,nofollow"><meta name="bingbot" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
+<script>try{const t=localStorage.getItem('_th')||(matchMedia('(prefers-color-scheme: dark)').matches?'d':'l');document.documentElement.dataset.th=t}catch{}</script>
 <style>
+:root{--bg:#ecebe6;--p1:#f7f6f2;--ln:#d9d7d0;--tx:#2b2a27;--mu:#76746d;--bt:#3a3935;--bf:#f4f3ef;--er:#b4432f}
+[data-th=d]{--bg:#1d1e21;--p1:#27292d;--ln:#3a3d43;--tx:#e4e2dc;--mu:#9a988f;--bt:#d9d6ce;--bf:#232427;--er:#e48a76}
 *{box-sizing:border-box}
-body{margin:0;background:#f6f6f4;min-height:100vh;display:grid;place-items:center;font:15px system-ui,-apple-system,"Noto Sans TC","PingFang TC",sans-serif;color:#1f1f1d;padding:20px}
-form{background:#fff;border:1px solid #e4e4e0;border-radius:16px;padding:28px 24px 20px;width:100%;max-width:340px;box-shadow:0 6px 24px rgba(0,0,0,.06);text-align:center}
+body{margin:0;background:var(--bg);min-height:100vh;display:grid;place-items:center;font:15px system-ui,-apple-system,"Noto Sans TC","PingFang TC",sans-serif;color:var(--tx);padding:20px}
+form{background:var(--p1);border:1px solid var(--ln);border-radius:16px;padding:28px 24px 20px;width:100%;max-width:360px;box-shadow:0 6px 24px rgba(0,0,0,.08);text-align:center}
 .i{font-size:28px;margin-bottom:6px}
 label{display:block;font-weight:600;font-size:16px;margin-bottom:14px}
 .r{display:flex;gap:8px}
-input{flex:1;min-width:0;background:#fff;border:1.5px solid #cfcfca;border-radius:10px;padding:12px 14px;font:inherit;font-size:16px;outline:none;color:#1f1f1d}
-input:focus{border-color:#1f1f1d}
-button{border:0;border-radius:10px;background:#1f1f1d;color:#fff;font:inherit;font-weight:600;padding:0 18px;cursor:pointer}
+input{flex:1;min-width:0;background:var(--bg);border:1.5px solid var(--ln);border-radius:10px;padding:12px 14px;font:inherit;font-size:16px;outline:none;color:var(--tx)}
+input:focus{border-color:var(--mu)}
+button{border:0;border-radius:10px;background:var(--bt);color:var(--bf);font:inherit;font-weight:600;padding:0 18px;cursor:pointer}
 button:disabled{opacity:.5}
-p{color:#c0392b;font-size:13px;min-height:18px;margin:10px 0 0}
-.h{font-size:12.5px;color:#7a7a75;line-height:1.6;margin:-6px 0 14px;text-align:left}
-.sk{background:none;color:#7a7a75;font-weight:400;font-size:13px;margin-top:12px;padding:6px;text-decoration:underline}
+p{color:var(--er);font-size:13px;min-height:18px;margin:10px 0 0}
+.h{font-size:12.5px;color:var(--mu);line-height:1.6;margin:-6px 0 14px;text-align:left}
 #t2{display:none}
 </style>
 </head><body><form id="f" autocomplete="off"><div class="i">🔒</div><label for="p">請輸入密碼</label><div class="r"><input id="p" type="password" placeholder="密碼" autofocus><button id="bt">進入</button></div><p id="e"></p></form>
-<form id="t2" autocomplete="off"><div class="i">🔑</div><label for="tk">貼上 GitHub token</label><div class="h">只存在這台裝置，之後不會再問。</div><div class="r"><input id="tk" type="password" placeholder="github_pat_…"><button>儲存</button></div></form>
+<form id="t2" autocomplete="off"><div class="i">🔑</div><label for="tk">貼上 GitHub token</label><div class="h">查詢和更新資料都要用。只存在這台裝置，之後不會再問。</div><div class="r"><input id="tk" type="password" placeholder="github_pat_…"><button id="b2">儲存</button></div><p id="e2"></p></form>
 <script>
 (()=>{const S={g(k){try{return localStorage.getItem(k)}catch{}},s(k,v){try{localStorage.setItem(k,v)}catch{}},d(k){try{localStorage.removeItem(k)}catch{}}};
+const m=location.hostname.match(/^([^.]+)\.github\.io$/i),sg=location.pathname.split('/').filter(Boolean)[0];
+const API=`https://api.github.com/repos/${m?m[1]:'Saltenfish'}/${(m&&sg)||'test_checking'}`;
 async function o(p){const b=new Uint8Array(await (await fetch('a?'+Date.now(),{cache:'no-store'})).arrayBuffer());
 const k0=await crypto.subtle.importKey('raw',new TextEncoder().encode(p),'PBKDF2',false,['deriveKey']);
 const k=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b.slice(1,17),iterations:250000,hash:'SHA-256'},k0,{name:'AES-GCM',length:256},false,['decrypt']);
@@ -33,6 +37,10 @@ function run(h){document.open();document.write(h);document.close()}
 async function go(p,q){bt.disabled=true;bt.textContent='…';try{const h=await o(p);S.s('_k',p);
 if(S.g('_t')){run(h);return}
 f.style.display='none';t2.style.display='block';t2.tk.focus();
-t2.onsubmit=x=>{x.preventDefault();const v=t2.tk.value.trim();if(!v)return;S.s('_t',v);run(h)};return}catch{S.d('_k');bt.disabled=false;bt.textContent='進入';if(!q){e.textContent='密碼錯誤';f.p.value='';f.p.focus()}}}
+t2.onsubmit=async x=>{x.preventDefault();const v=t2.tk.value.trim();if(!v)return;b2.disabled=true;b2.textContent='…';e2.textContent='';
+ try{const r=await fetch(API+'/actions/workflows',{headers:{authorization:'Bearer '+v,accept:'application/vnd.github+json'}});
+  if(r.ok){S.s('_t',v);run(h);return} e2.textContent=r.status===401?'token 不正確或已過期':'這組 token 沒有這個 repo 的權限（'+r.status+'）'}
+ catch{e2.textContent='連不到 GitHub，稍後再試'} b2.disabled=false;b2.textContent='儲存'};return}
+catch{S.d('_k');bt.disabled=false;bt.textContent='進入';if(!q){e.textContent='密碼錯誤';f.p.value='';f.p.focus()}}}
 f.onsubmit=x=>{x.preventDefault();e.textContent='';if(f.p.value)go(f.p.value)};const s=S.g('_k');if(s)go(s,1)})();
 </script></body></html>
