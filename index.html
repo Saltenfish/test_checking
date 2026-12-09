@@ -21,7 +21,7 @@ p{color:#c0392b;font-size:13px;min-height:18px;margin:10px 0 0}
 #t2{display:none}
 </style>
 </head><body><form id="f" autocomplete="off"><div class="i">🔒</div><label for="p">請輸入密碼</label><div class="r"><input id="p" type="password" placeholder="密碼" autofocus><button id="bt">進入</button></div><p id="e"></p></form>
-<form id="t2" autocomplete="off"><div class="i">🔑</div><label for="tk">貼上 GitHub token</label><div class="h">查新帳號和更新資料時要用。只存在這台裝置，之後不會再問。</div><div class="r"><input id="tk" type="password" placeholder="github_pat_…"><button>儲存</button></div><button type="button" class="sk" id="sk">先略過，只看已經存好的資料</button></form>
+<form id="t2" autocomplete="off"><div class="i">🔑</div><label for="tk">貼上 GitHub token</label><div class="h">只存在這台裝置，之後不會再問。</div><div class="r"><input id="tk" type="password" placeholder="github_pat_…"><button>儲存</button></div></form>
 <script>
 (()=>{const S={g(k){try{return localStorage.getItem(k)}catch{}},s(k,v){try{localStorage.setItem(k,v)}catch{}},d(k){try{localStorage.removeItem(k)}catch{}}};
 async function o(p){const b=new Uint8Array(await (await fetch('a?'+Date.now(),{cache:'no-store'})).arrayBuffer());
@@ -31,9 +31,8 @@ const t=await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(17,29)},k,b.slice
 return new Response(new Blob([t]).stream().pipeThrough(new DecompressionStream('gzip'))).text()}
 function run(h){document.open();document.write(h);document.close()}
 async function go(p,q){bt.disabled=true;bt.textContent='…';try{const h=await o(p);S.s('_k',p);
-if(S.g('_t')||S.g('_ts')){run(h);return}
+if(S.g('_t')){run(h);return}
 f.style.display='none';t2.style.display='block';t2.tk.focus();
-t2.onsubmit=x=>{x.preventDefault();const v=t2.tk.value.trim();if(!v)return;S.s('_t',v);run(h)};
-sk.onclick=()=>{S.s('_ts','1');run(h)};return}catch{S.d('_k');bt.disabled=false;bt.textContent='進入';if(!q){e.textContent='密碼錯誤';f.p.value='';f.p.focus()}}}
+t2.onsubmit=x=>{x.preventDefault();const v=t2.tk.value.trim();if(!v)return;S.s('_t',v);run(h)};return}catch{S.d('_k');bt.disabled=false;bt.textContent='進入';if(!q){e.textContent='密碼錯誤';f.p.value='';f.p.focus()}}}
 f.onsubmit=x=>{x.preventDefault();e.textContent='';if(f.p.value)go(f.p.value)};const s=S.g('_k');if(s)go(s,1)})();
 </script></body></html>
