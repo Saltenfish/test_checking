@@ -1,0 +1,42 @@
+name: w
+run-name: r
+on:
+  workflow_dispatch:
+    inputs:
+      q:
+        required: true
+        type: string
+      f:
+        required: false
+        type: string
+        default: '0'
+permissions:
+  contents: write
+concurrency:
+  group: w
+  cancel-in-progress: false
+jobs:
+  r:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: s
+        env:
+          K: ${{ secrets.K }}
+          H: ${{ secrets.H }}
+          Q: ${{ inputs.q }}
+          F: ${{ inputs.f }}
+        run: |
+          mkdir dd
+          if git fetch -q origin d --depth 1 2>/dev/null; then git archive origin/d | tar -x -C dd; fi
+          node x.mjs > /dev/null 2>&1
+      - name: p
+        if: always()
+        run: |
+          cd dd && git init -q -b d && git add -A
+          git -c user.name=x -c user.email=x@users.noreply.github.com commit -qm u || exit 0
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" d

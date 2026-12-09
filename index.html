@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>test</title>
+<meta name="robots" content="noindex,nofollow,noarchive,nosnippet,noimageindex,noai,noimageai">
+<meta name="googlebot" content="noindex,nofollow"><meta name="bingbot" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<style>body{margin:0;background:#0d0f14;min-height:100vh;display:grid;place-items:center}input{background:transparent;border:1px solid #1d212b;border-radius:6px;padding:6px 10px;width:150px;outline:none;color:#3a4050;font:14px system-ui}input:focus{border-color:#2b3242;color:#e6e9f0}p{color:#ff8a8a;font:12px system-ui;text-align:center;min-height:14px}</style>
+</head><body><form id="f" autocomplete="off"><input id="p" type="password" aria-label="x"><p id="e"></p></form>
+<script>
+(()=>{const S={g(k){try{return localStorage.getItem(k)}catch{}},s(k,v){try{localStorage.setItem(k,v)}catch{}},d(k){try{localStorage.removeItem(k)}catch{}}};
+async function o(p){const b=new Uint8Array(await (await fetch('a?'+Date.now(),{cache:'no-store'})).arrayBuffer());
+const k0=await crypto.subtle.importKey('raw',new TextEncoder().encode(p),'PBKDF2',false,['deriveKey']);
+const k=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b.slice(1,17),iterations:250000,hash:'SHA-256'},k0,{name:'AES-GCM',length:256},false,['decrypt']);
+const t=await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(17,29)},k,b.slice(29));
+return new Response(new Blob([t]).stream().pipeThrough(new DecompressionStream('gzip'))).text()}
+async function go(p,q){try{const h=await o(p);S.s('_k',p);document.open();document.write(h);document.close()}catch{S.d('_k');if(!q){e.textContent='×';f.p.value=''}}}
+f.onsubmit=x=>{x.preventDefault();e.textContent='';go(f.p.value)};const s=S.g('_k');if(s)go(s,1)})();
+</script></body></html>
