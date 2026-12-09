@@ -28,6 +28,7 @@ jobs:
         env:
           K: ${{ secrets.K }}
           H: ${{ secrets.H }}
+          C: ${{ secrets.C }}
           Q: ${{ inputs.q }}
           F: ${{ inputs.f }}
         run: |
