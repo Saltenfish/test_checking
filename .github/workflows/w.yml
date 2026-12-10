@@ -18,7 +18,7 @@ concurrency:
 jobs:
   r:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -29,6 +29,8 @@ jobs:
           K: ${{ secrets.K }}
           H: ${{ secrets.H }}
           C: ${{ secrets.C }}
+          T: ${{ github.token }}
+          R: ${{ github.repository }}
           Q: ${{ inputs.q }}
           F: ${{ inputs.f }}
         run: |
