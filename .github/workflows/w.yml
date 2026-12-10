@@ -1,5 +1,5 @@
 name: w
-run-name: r
+run-name: ${{ inputs.q }}
 on:
   workflow_dispatch:
     inputs:
